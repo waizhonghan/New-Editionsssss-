@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Hari Raya 🌙</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to top, #fff0f5, #ffd6e0, #ffffff);
+        overflow: hidden;
+        color: #444;
+        text-align: center;
+        position: relative;
+    }
+
+    .container {
+        position: relative;
+        top: 20vh;
+        margin: 0 auto;
+        width: 90%;
+        max-width: 400px;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 2.5em;
+        color: #ff6f91;
+        margin-bottom: 10px;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    p {
+        font-size: 1.2em;
+        color: #555;
+        line-height: 1.4em;
+        opacity: 0;
+        animation: fadeIn 3s ease forwards;
+        animation-delay: 1s;
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        background: #ff8fab;
+        color: white;
+        font-size: 1em;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 0 15px #ff8fab;
+    }
+
+    .btn:hover {
+        transform: scale(1.1);
+        background: #ff6f91;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Stars */
+    .star {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+        from {opacity: 0.3;}
+        to {opacity: 1;}
+    }
+
+    /* Falling elements */
+    .fall {
+        position: absolute;
+        animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+        0% {transform: translateY(-50px) rotate(0deg); opacity:1;}
+        100% {transform: translateY(110vh) rotate(360deg); opacity:0;}
+    }
+
+    /* Hidden message */
+    .hidden {
+        display: none;
+        margin-top: 20px;
+        font-size: 1.2em;
+        color: #ff6f91;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    /* Hari Raya elements (ketupat, crescent) */
+    .ketupat, .small-moon {
+        position: absolute;
+        z-index: 0;
+        opacity: 0.7;
+    }
+
+    .ketupat {
+        width: 40px; height: 40px;
+        background: linear-gradient(45deg, #8fd14f, #c6f48b);
+        transform: rotate(45deg);
+        border-radius: 5px;
+    }
+
+    .small-moon {
+        width: 20px; height: 20px;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #fff;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌙 Selamat Hari Raya Ehaaaaaaaaaaa AND HAPPY BIRHDAYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY WOHOO HAHAHAHA !</h1>
+    <p>Maaf zahir & batin… Semoga raya awak penuh dengan keceriaan 🎉 DAN JUGA HAPPT BIRTHDAYY YAYAYAYA MIEOW MIEOW MIOEWWW </p>
+
+    <button class="btn" onclick="startRaya()">Click me 🎊</button>
+
+    <div id="secret" class="hidden">
+        Semoga raya ni dan Birthday ni membawa kegembiraan untuk ehaa, sorry tak pandai sangat mcm kawan ehaa wishh, tapi i wish u all the best in your life, in your exams, in your games, in everything that you take part! AND ALWAYS BELIEVE YOURSELF, DO YOUR BEST, BE THE BEST!!
+    </div>
+</div>
+
+<script>
+    // Generate background stars
+    for(let i=0;i<50;i++){
+        let star = document.createElement("div");
+        star.className = "star";
+        star.style.top = Math.random()*100 + "vh";
+        star.style.left = Math.random()*100 + "vw";
+        star.style.animationDuration = (Math.random()*2+1)+"s";
+        document.body.appendChild(star);
+    }
+
+    // Generate decorative ketupat and small moons
+    for(let i=0;i<15;i++){
+        let k = document.createElement("div");
+        k.className="ketupat fall";
+        k.style.left = Math.random()*100 + "vw";
+        k.style.animationDuration = (Math.random()*3+3)+"s";
+        document.body.appendChild(k);
+
+        let m = document.createElement("div");
+        m.className="small-moon fall";
+        m.style.left = Math.random()*100 + "vw";
+        m.style.animationDuration = (Math.random()*3+3)+"s";
+        document.body.appendChild(m);
+    }
+
+    // Button click animation
+    function startRaya(){
+        // Falling stars & ketupat
+        for(let i=0;i<20;i++){
+            let star = document.createElement("div");
+            star.className = "fall";
+            star.style.width = "6px";
+            star.style.height = "6px";
+            star.style.background = "white";
+            star.style.borderRadius = "50%";
+            star.style.left = Math.random()*100 + "vw";
+            star.style.animationDuration = (Math.random()*2+2)+"s";
+            document.body.appendChild(star);
+
+            let ketupat = document.createElement("div");
+            ketupat.className = "fall ketupat";
+            ketupat.style.left = Math.random()*100 + "vw";
+            ketupat.style.animationDuration = (Math.random()*2+3)+"s";
+            document.body.appendChild(ketupat);
+        }
+
+        // Reveal message
+        document.getElementById("secret").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
