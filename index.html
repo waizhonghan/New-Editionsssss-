@@ -126,6 +126,10 @@
 
 <body>
 
+<audio id="bgMusic"loop>
+    <source src="raya.mp3" type="audio/mpeg">
+</audio>
+
 <div class="container">
     <h1>🌙 Selamat Hari Raya Ehaaaaaaaaaaa AND HAPPY BIRHDAYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY WOHOO HAHAHAHA !</h1>
     <p>Maaf zahir & batin… Semoga raya awak penuh dengan keceriaan 🎉 DAN JUGA HAPPT BIRTHDAYY YAYAYAYA MIEOW MIEOW MIOEWWW </p>
@@ -165,29 +169,38 @@
 
     // Button click animation
     function startRaya(){
-        // Falling stars & ketupat
-        for(let i=0;i<20;i++){
-            let star = document.createElement("div");
-            star.className = "fall";
-            star.style.width = "6px";
-            star.style.height = "6px";
-            star.style.background = "white";
-            star.style.borderRadius = "50%";
-            star.style.left = Math.random()*100 + "vw";
-            star.style.animationDuration = (Math.random()*2+2)+"s";
-            document.body.appendChild(star);
 
-            let ketupat = document.createElement("div");
-            ketupat.className = "fall ketupat";
-            ketupat.style.left = Math.random()*100 + "vw";
-            ketupat.style.animationDuration = (Math.random()*2+3)+"s";
-            document.body.appendChild(ketupat);
-        }
+    // Mainkan lagu
+    document.getElementById("bgMusic").play();
 
-        // Reveal message
-        document.getElementById("secret").style.display = "block";
+    // Disable button supaya tak spam
+    document.querySelector(".btn").disabled = true;
+
+    // Falling stars & ketupat
+    for(let i=0;i<20;i++){
+
+        let star = document.createElement("div");
+        star.className = "fall";
+        star.style.width = "6px";
+        star.style.height = "6px";
+        star.style.background = "white";
+        star.style.borderRadius = "50%";
+        star.style.left = Math.random()*100 + "vw";
+        star.style.animationDuration = (Math.random()*2+2)+"s";
+        document.body.appendChild(star);
+
+        let ketupat = document.createElement("div");
+        ketupat.className = "fall ketupat";
+        ketupat.style.left = Math.random()*100 + "vw";
+        ketupat.style.animationDuration = (Math.random()*2+3)+"s";
+        document.body.appendChild(ketupat);
     }
+
+    // Reveal message
+    document.getElementById("secret").style.display = "block";
+}
 </script>
+    
 
 </body>
 </html>
